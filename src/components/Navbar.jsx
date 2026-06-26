@@ -8,29 +8,67 @@ function Navbar() {
   ];
 
   return (
-    <nav className="sticky top-0 z-30 flex items-center justify-between border-b border-slate-200/70 bg-white/85 px-6 py-5 shadow-sm backdrop-blur-xl md:px-10 lg:px-12">
-      <a href="#home" className="text-2xl font-black tracking-tight text-indigo-700 md:text-3xl">
-        I'm NagaVinay
-      </a>
+    <nav className="sticky top-0 z-50 border-b border-white/20 bg-white/80 backdrop-blur-xl">
 
-      <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-slate-50/80 p-1.5 md:flex">
-        {navItems.map((item) => (
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
+
+        {/* Logo */}
+
+        <a
+          href="#home"
+          className="text-3xl font-black tracking-tight"
+        >
+          <span className="bg-gradient-to-r from-indigo-600 via-violet-600 to-cyan-500 bg-clip-text text-transparent">
+            Naga
+          </span>
+
+          <span className="text-slate-900">
+            Vinay
+          </span>
+        </a>
+
+        {/* Navigation */}
+
+        <div className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white/70 p-2 shadow-lg md:flex">
+
+          {navItems.map((item) => (
+
+            <a
+              key={item.href}
+              href={item.href}
+              className="rounded-full px-5 py-2 text-sm font-semibold text-slate-700 transition-all duration-300 hover:bg-indigo-600 hover:text-white"
+            >
+              {item.label}
+            </a>
+
+          ))}
+
+        </div>
+
+        {/* Buttons */}
+
+        <div className="hidden items-center gap-4 md:flex">
+
           <a
-            key={item.href}
-            href={item.href}
-            className="rounded-full px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-white hover:text-indigo-700 hover:shadow-sm"
+            href="/resume.pdf"
+            target="_blank"
+            rel="noreferrer"
+            className="rounded-full border border-slate-300 px-6 py-3 font-semibold text-slate-700 transition hover:border-indigo-600 hover:text-indigo-600"
           >
-            {item.label}
+            Resume
           </a>
-        ))}
+
+          <a
+            href="#contact"
+            className="rounded-full bg-gradient-to-r from-indigo-600 to-violet-600 px-7 py-3 font-semibold text-white shadow-lg transition-all duration-300 hover:scale-105"
+          >
+            Hire Me
+          </a>
+
+        </div>
+
       </div>
 
-      <a
-        href="#contact"
-        className="rounded-full bg-slate-950 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-slate-950/20 transition hover:-translate-y-0.5 hover:bg-indigo-700 md:px-7 md:py-3"
-      >
-        Contact
-      </a>
     </nav>
   );
 }

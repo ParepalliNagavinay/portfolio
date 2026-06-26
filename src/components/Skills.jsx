@@ -1,48 +1,152 @@
+import {
+  FaCode,
+  FaLaptopCode,
+  FaServer,
+  FaDatabase,
+  FaMobileAlt,
+  FaBrain,
+  FaTools,
+} from "react-icons/fa";
+
 function Skills() {
   const skills = [
     {
-      title: "Programming",
-      items: ["Java", "JavaScript"],
+      title: "Programming Languages",
+      icon: <FaCode className="text-3xl text-indigo-600" />,
+      items: ["Java", "Python", "JavaScript"],
     },
     {
       title: "Frontend",
-      items: ["HTML", "CSS", "React.js", "Tailwind CSS"],
+      icon: <FaLaptopCode className="text-3xl text-cyan-600" />,
+      items: [
+        "React.js",
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "Vite",
+      ],
     },
     {
       title: "Backend",
-      items: ["Spring Boot", "Hibernate", "RESTful APIs", "Microservices"],
+      icon: <FaServer className="text-3xl text-emerald-600" />,
+      items: [
+        "Spring Boot",
+        "Hibernate",
+        "FastAPI",
+        "REST APIs",
+        "Microservices",
+      ],
+    },
+    {
+      title: "Mobile Development",
+      icon: <FaMobileAlt className="text-3xl text-fuchsia-600" />,
+      items: [
+        "React Native",
+        "Expo",
+        "Firebase",
+        "Supabase",
+      ],
+    },
+    {
+      title: "AI & Computer Vision",
+      icon: <FaBrain className="text-3xl text-orange-500" />,
+      items: [
+        "OpenCV",
+        "PaddleOCR",
+        "OCR",
+        "SSIM",
+        "SIFT",
+        "Homography",
+        "Image Processing",
+      ],
     },
     {
       title: "Databases & Tools",
-      items: ["MySQL", "PostgreSQL", "Git", "GitHub", "Firebase", "Supabase"],
+      icon: <FaDatabase className="text-3xl text-blue-600" />,
+      items: [
+        "MySQL",
+        "PostgreSQL",
+        "Git",
+        "GitHub",
+        "VS Code",
+      ],
+    },
+    {
+      title: "Development Tools",
+      icon: <FaTools className="text-3xl text-violet-600" />,
+      items: [
+        
+        "Docker (Basics)",
+        "Vercel",
+        "Render",
+        "npm",
+      ],
     },
   ];
 
   return (
-    <section id="skills" className="px-6 py-20 md:px-20">
-      <div className="mx-auto max-w-6xl">
-        <h2 className="mb-12 text-4xl font-black tracking-tight text-slate-950 md:text-5xl">Skills</h2>
+    <section
+      id="skills"
+      className="bg-slate-50 px-6 py-24 md:px-20"
+    >
+      <div className="mx-auto max-w-7xl">
 
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="mb-14 text-center">
+
+          <span className="rounded-full bg-indigo-100 px-5 py-2 text-sm font-semibold text-indigo-700">
+            Technical Skills
+          </span>
+
+          <h2 className="mt-6 text-5xl font-black text-slate-900">
+            Technologies I Work With
+          </h2>
+
+          <p className="mx-auto mt-6 max-w-3xl text-lg leading-8 text-slate-600">
+            A combination of programming languages, frameworks,
+            AI technologies, cloud services, databases, and
+            development tools used to build modern applications.
+          </p>
+
+        </div>
+
+        <div className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
+
           {skills.map((group) => (
-            <div key={group.title} className="rounded-3xl border border-slate-200 bg-gradient-to-br from-white to-slate-50 p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-slate-950/10">
-              <h3 className="mb-5 text-xl font-black text-slate-950">
+
+            <div
+              key={group.title}
+              className="rounded-3xl border border-slate-200 bg-white p-8 shadow-lg transition-all duration-300 hover:-translate-y-2 hover:border-indigo-300 hover:shadow-2xl"
+            >
+
+              <div className="mb-5">
+                {group.icon}
+              </div>
+
+              <h3 className="mb-6 text-2xl font-bold text-slate-900">
                 {group.title}
               </h3>
 
               <div className="flex flex-wrap gap-3">
+
                 {group.items.map((skill) => (
+
                   <span
                     key={skill}
-                    className="rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 shadow-sm"
+                    className="rounded-full border border-slate-200 bg-slate-50 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-indigo-300 hover:bg-indigo-50"
                   >
                     {skill}
                   </span>
+
                 ))}
+
               </div>
+
             </div>
+
           ))}
+
         </div>
+
       </div>
     </section>
   );
